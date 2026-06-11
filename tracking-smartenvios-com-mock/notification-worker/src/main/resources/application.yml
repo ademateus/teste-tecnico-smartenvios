@@ -1,0 +1,36 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: notification-worker
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/tracking_poc
+  kafka:
+    bootstrap-servers: localhost:9092
+    properties:
+      schema.registry.url: http://localhost:8081
+      specific.avro.reader: true
+    consumer:
+      group-id: notification-worker
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+
+tracking:
+  kafka:
+    topic:
+      events: tracking-events
+      dlq: tracking-events-dlq
+    retry:
+      max-attempts: 3
+      backoff-ms: 3000
+
+notification:
+  default-phone: "+5516999999999"
+  default-email: "cliente@exemplo.com"
+  dashboard-url: "http://localhost:8082/api/v1/dashboard/tracking/update"

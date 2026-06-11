@@ -1,0 +1,37 @@
+{
+  "type": "record",
+  "name": "TrackingEventMessage",
+  "namespace": "br.com.smartenvios.tracking.avro",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "eventType", "type": "string", "default": "TRACKING_UPDATED" },
+    { "name": "trackingCode", "type": "string" },
+    { "name": "carrier", "type": "string" },
+    { "name": "occurredAt", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    {
+      "name": "event",
+      "type": {
+        "type": "record",
+        "name": "TrackingEvent",
+        "fields": [
+          { "name": "timestamp", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+          { "name": "status", "type": "string" },
+          { "name": "location", "type": "string" }
+        ]
+      }
+    },
+    {
+      "name": "metadata",
+      "type": {
+        "type": "record",
+        "name": "TrackingMetadata",
+        "fields": [
+          { "name": "source", "type": "string", "default": "carriers-api" },
+          { "name": "version", "type": "string", "default": "1.0" },
+          { "name": "producedAt", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+          { "name": "correlationId", "type": "string" }
+        ]
+      }
+    }
+  ]
+}

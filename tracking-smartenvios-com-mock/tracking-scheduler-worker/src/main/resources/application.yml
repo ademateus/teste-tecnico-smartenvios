@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: tracking-scheduler-worker
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/tracking_poc
+  kafka:
+    bootstrap-servers: localhost:9092
+    properties:
+      schema.registry.url: http://localhost:8081
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+
+carriers:
+  api:
+    baseUrl: http://localhost:8082
+    bearerToken: ${CARRIERS_API_TOKEN:change-me}
+
+tracking:
+  job:
+    cron: "0 */1 * * * ?"
+    tracking-codes:
+      - SM82886187440BM
+  kafka:
+    topic:
+      events: tracking-events
